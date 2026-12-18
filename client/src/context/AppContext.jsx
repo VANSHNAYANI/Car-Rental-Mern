@@ -5,7 +5,9 @@ import { useNavigate } from "react-router-dom";
 
 const apiBaseUrl = import.meta.env.VITE_BASE_URL;
 axios.defaults.baseURL = apiBaseUrl
-  ? (/^https?:\/\//i.test(apiBaseUrl) ? apiBaseUrl : `https://${apiBaseUrl}`)
+  ? (/^https?:\/\//i.test(apiBaseUrl)
+    ? apiBaseUrl
+    : `https://${apiBaseUrl.includes(".") ? apiBaseUrl : `${apiBaseUrl}.onrender.com`}`)
   : "";
 
 export const AppContext = createContext();
