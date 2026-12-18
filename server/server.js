@@ -1,10 +1,15 @@
+
+import dns from 'node:dns';
 import express from 'express';
-import "dotenv/config";
+import 'dotenv/config';
 import cors from 'cors';
 import connectDB from './configs/db.js';
 import userRouter from './routes/userRoutes.js';
 import ownerRouter from './routes/ownerRoutes.js';
 import bookingRouter from './routes/bookingRoutes.js';
+
+// Use Google DNS for MongoDB Atlas SRV resolution
+dns.setServers(['8.8.8.8']);
 
 // Initialize Express app
 const app = express();

@@ -17,6 +17,7 @@ const carSchema = new mongoose.Schema(
     location: { type: String, required: true },
     description: { type: String, required: true },
     isAvailable: { type: Boolean, default: true },
+    isFeatured: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

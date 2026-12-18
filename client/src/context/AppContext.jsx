@@ -14,6 +14,7 @@ export const AppProvider = ({ children }) => {
   const [token, setToken] = useState(null);
   const [user, setUser] = useState(null);
   const [isOwner, setIsOwner] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
   const [showLogin, setShowLogin] = useState(false);
   const [pickupDate, setPickupDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
@@ -59,6 +60,7 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     const token = localStorage.getItem("token");
     setToken(token);
+    if (!token) setAuthLoading(false);
     fetchCars();
   }, []);
 
@@ -66,7 +68,7 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     if (token) {
       axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
-      fetchUser();
+      fetchUser().finally(() => setAuthLoading(false));
     }
   }, [token]);
 
@@ -79,6 +81,7 @@ export const AppProvider = ({ children }) => {
     token,
     setToken,
     isOwner,
+    authLoading,
     setIsOwner,
     fetchUser,
     showLogin,

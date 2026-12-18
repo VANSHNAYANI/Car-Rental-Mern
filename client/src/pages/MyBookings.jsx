@@ -1,6 +1,10 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Title from "../components/Title";
-import { calendar_icon_colored, location_icon_colored } from "../assets";
+import {
+  calendar_icon_colored,
+  car_image1,
+  location_icon_colored,
+} from "../assets";
 import { useAppContext } from "../context/AppContext";
 import toast from "react-hot-toast";
 import {motion} from 'motion/react';
@@ -52,18 +56,21 @@ const MyBookings = () => {
             <div className="md:col-span-1">
               <div className="rounded-md overflow-hidden mb-3">
                 <img
-                  src={booking.car.image}
+                  src={booking.car?.image || car_image1}
                   alt=""
                   className="w-full h-auto aspect-video object-cover"
                 />
               </div>
               <p className="text-lg font-medium mt-12">
-                {booking.car.brand} {booking.car.model}
+                {booking.car
+                  ? `${booking.car.brand} ${booking.car.model}`
+                  : "Car no longer available"}
               </p>
 
               <p className="text-gray-500">
-                {booking.car.year} • {booking.car.category} •{" "}
-                {booking.car.location}
+                {booking.car
+                  ? `${booking.car.year} • ${booking.car.category} • ${booking.car.location}`
+                  : "Vehicle details are no longer available"}
               </p>
             </div>
 
@@ -107,7 +114,7 @@ const MyBookings = () => {
                 />
                 <div>
                   <p className="text-gray-500">Pick-up Location</p>
-                  <p>{booking.car.location}</p>
+                  <p>{booking.car?.location || "Unavailable"}</p>
                 </div>
               </div>
             </div>

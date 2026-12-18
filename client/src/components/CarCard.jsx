@@ -2,7 +2,7 @@ import React from "react";
 import { car_icon, fuel_icon, location_icon, users_icon } from "../assets";
 import { useNavigate } from "react-router-dom";
 
-const CarCard = ({ car }) => {
+const CarCard = ({ car, badge }) => {
   const currency = import.meta.env.VITE_CURRENCY;
   const navigate = useNavigate();
 
@@ -24,6 +24,11 @@ const CarCard = ({ car }) => {
         {car.isAvailable && (
           <p className="absolute top-4 left-4 bg-primary/90 text-white text-xs px-2.5 py-1 ">
             Available Now
+          </p>
+        )}
+        {badge && (
+          <p className="absolute top-4 right-4 bg-white/95 text-primary text-xs font-semibold px-2.5 py-1 rounded-full">
+            {badge}
           </p>
         )}
 

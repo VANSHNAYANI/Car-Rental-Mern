@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Title from "../../components/owner/Title";
+import { car_image1 } from "../../assets";
 import { useAppContext } from "../../context/AppContext";
 import toast from "react-hot-toast";
 
@@ -65,12 +66,14 @@ const ManageBookings = () => {
               >
                 <td className="p-3 flex items-center gap-3">
                   <img
-                    src={booking.car.image}
+                    src={booking.car?.image || car_image1}
                     alt=""
                     className="h-12 w-12 aspect-square rounded-md object-cover"
                   />
                   <p className="font-medium max-md:hidden">
-                    {booking.car.brand} {booking.car.model}
+                    {booking.car
+                      ? `${booking.car.brand} ${booking.car.model}`
+                      : "Car no longer available"}
                   </p>
                 </td>
 

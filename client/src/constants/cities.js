@@ -1,6 +1,7 @@
 export const cityList = [
-    'New York', 
-    'Los Angeles', 
-    'Houston', 
-    'Chicago'
+    "Surat",
+    "Ahmedabad",
+    "Vadodara",
+    "Rajkot",
+    "Gandhinagar",
 ];

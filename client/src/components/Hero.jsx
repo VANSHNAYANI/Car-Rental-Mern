@@ -7,6 +7,12 @@ import {delay, motion} from "motion/react";
 const Hero = () => {
   const [pickupLocation, setpickupLocation] = useState("");
   const {pickupDate, setPickupDate, returnDate, setReturnDate, navigate} = useAppContext();
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  const todayDate = today.toISOString().split("T")[0];
+  const minimumReturnDate = pickupDate && pickupDate >= todayDate
+    ? new Date(Date.parse(`${pickupDate}T00:00:00.000Z`) + 86400000).toISOString().split("T")[0]
+    : todayDate;
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -51,10 +57,14 @@ const Hero = () => {
             <label htmlFor="pickup-date">Pick-up Date</label>
             <input
               value={pickupDate}
-              onChange={e => setPickupDate(e.target.value)}
+              onChange={e => {
+                const date = e.target.value;
+                setPickupDate(date);
+                if (returnDate && returnDate <= date) setReturnDate("");
+              }}
               type="date"
               id="pickup-date"
-              min={new Date().toISOString().split("T")[0]}
+              min={todayDate}
               className="text-sm text-gray-500"
               required
             />
@@ -67,6 +77,7 @@ const Hero = () => {
               onChange={e => setReturnDate(e.target.value)}
               type="date"
               id="return-date"
+              min={minimumReturnDate}
               className="text-sm text-gray-500"
               required
             />

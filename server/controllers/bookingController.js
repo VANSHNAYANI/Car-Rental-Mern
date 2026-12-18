@@ -1,6 +1,28 @@
 import Booking from "../models/Booking.js";
 import Car from "../models/Cars.js";
 
+const isValidBookingDateRange = (pickupDate, returnDate) => {
+  const isValidDate = (date) =>
+    typeof date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    !Number.isNaN(Date.parse(`${date}T00:00:00.000Z`)) &&
+    new Date(`${date}T00:00:00.000Z`).toISOString().slice(0, 10) === date;
+
+  if (!isValidDate(pickupDate) || !isValidDate(returnDate)) {
+    return "Please select valid pickup and return dates";
+  }
+
+  const today = new Date().toISOString().slice(0, 10);
+  if (pickupDate < today) {
+    return "Pickup date cannot be in the past";
+  }
+  if (returnDate <= pickupDate) {
+    return "Return date must be after pickup date";
+  }
+
+  return null;
+};
+
 // Function to check car availability for a given date range
 const checkCarAvailability = async (car, pickupDate, returnDate) => {
   const bookings = await Booking.find({
@@ -15,6 +37,10 @@ const checkCarAvailability = async (car, pickupDate, returnDate) => {
 export const checkAvailabilityOfCar = async (req, res) => {
   try {
     const { location, pickupDate, returnDate } = req.body;
+    const dateError = isValidBookingDateRange(pickupDate, returnDate);
+    if (dateError) {
+      return res.json({ success: false, message: dateError });
+    }
 
     // fetch all available cars in the location
     const cars = await Car.find({ location, isAvailable: true });
@@ -46,6 +72,10 @@ export const createBooking = async (req, res) => {
   try {
     const { _id } = req.user;
     const { car, pickupDate, returnDate } = req.body;
+    const dateError = isValidBookingDateRange(pickupDate, returnDate);
+    if (dateError) {
+      return res.json({ success: false, message: dateError });
+    }
 
     const isAvailable = await checkCarAvailability(car, pickupDate, returnDate);
 

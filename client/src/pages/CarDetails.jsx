@@ -18,6 +18,12 @@ const CarDetails = () => {
   const {cars, axios, pickupDate, setPickupDate, returnDate, setReturnDate} = useAppContext();
   const navigate = useNavigate();
   const [car, setCar] = useState(null);
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  const todayDate = today.toISOString().split("T")[0];
+  const minimumReturnDate = pickupDate && pickupDate >= todayDate
+    ? new Date(Date.parse(`${pickupDate}T00:00:00.000Z`) + 86400000).toISOString().split("T")[0]
+    : todayDate;
 
   const currency = import.meta.env.VITE_CURRENCY;
 
@@ -151,12 +157,16 @@ const CarDetails = () => {
             <label htmlFor="pickup-date">Pickup Date</label>
             <input
               value={pickupDate}
-              onChange={(e) => setPickupDate(e.target.value)}
+              onChange={(e) => {
+                const date = e.target.value;
+                setPickupDate(date);
+                if (returnDate && returnDate <= date) setReturnDate("");
+              }}
               type="date"
               id="pickup-date"
               className="border border-borderColour px-3 py-2 rounded-lg"
               required
-              min={new Date().toISOString().split("T")[0]}
+              min={todayDate}
             />
           </div>
 
@@ -169,6 +179,7 @@ const CarDetails = () => {
               id="return-date"
               className="border border-borderColour px-3 py-2 rounded-lg"
               required
+              min={minimumReturnDate}
             />
           </div>
 

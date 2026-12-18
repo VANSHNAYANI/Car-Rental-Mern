@@ -114,6 +114,38 @@ export const toggleCarAvailability = async (req, res) => {
   }
 };
 
+// API to toggle a car's featured status
+export const toggleCarFeatured = async (req, res) => {
+  try {
+    const { _id, role } = req.user;
+    const { carId } = req.body;
+
+    if (role !== "owner") {
+      return res.json({ success: false, message: "Unauthorized" });
+    }
+
+    const car = await Car.findById(carId);
+    if (!car) {
+      return res.status(404).json({ success: false, message: "Car not found" });
+    }
+
+    if (!car.owner || car.owner.toString() !== _id.toString()) {
+      return res.json({ success: false, message: "Unauthorized" });
+    }
+
+    car.isFeatured = !car.isFeatured;
+    await car.save();
+
+    res.json({
+      success: true,
+      message: car.isFeatured ? "Car featured successfully" : "Car removed from featured",
+    });
+  } catch (error) {
+    console.log(error.message);
+    return res.json({ success: false, message: error.message });
+  }
+};
+
 // API to delete a car
 export const deleteCar = async (req, res) => {
   try {

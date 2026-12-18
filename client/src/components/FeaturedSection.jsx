@@ -8,7 +8,8 @@ import {motion} from 'motion/react';
 
 const FeaturedSection = () => {
   const navigate = useNavigate();
-  const {cars} = useAppContext(); 
+  const {cars} = useAppContext();
+  const availableCars = cars.filter((car) => car.isAvailable).slice(0, 3);
 
   return (
     <motion.div 
@@ -22,7 +23,7 @@ const FeaturedSection = () => {
         transition={{ duration: 1, delay: 0.5 }}
       >
         <Title
-          title="Featured Vehicles"
+          title="Available Vehicles"
           subTitle="Explore our selection of premium vehicles available for your next adventure"
         />
       </motion.div>
@@ -32,15 +33,23 @@ const FeaturedSection = () => {
         whileInView={{ opacity:1, y:0 }}
         transition={{ duration: 1, delay: 0.5 }}
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-18">
-        {cars.slice(0, 6).map((car) => (
+        {availableCars.map((car, index) => (
           <motion.div key={car._id}
             initial={{opacity: 0, scale: 0.95}}
             whileInView={{ opacity:1, scale:1 }}
             transition={{ duration: 1, ease: 'easeOut' }}  
           >
-            <CarCard car={car} />
+            <CarCard
+              car={car}
+              badge={index === 0 ? "Featured" : "Recommended"}
+            />
           </motion.div>
         ))}
+        {availableCars.length === 0 && (
+          <p className="col-span-full text-gray-500">
+            No available vehicles right now.
+          </p>
+        )}
       </motion.div>
 
       <motion.button

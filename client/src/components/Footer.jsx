@@ -117,7 +117,7 @@ const Footer = () => {
                 1234 Luxury Drive
               </li>
               <li>
-                San Francisco, CA 94107
+                Surat, Gujarat, India
               </li>
               <li>
                 +1 234 567890

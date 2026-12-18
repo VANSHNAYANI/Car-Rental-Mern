@@ -3,6 +3,7 @@ import Title from "../../components/owner/Title";
 import { tick_icon, upload_icon } from "../../assets";
 import { useAppContext } from "../../context/AppContext";
 import toast from "react-hot-toast";
+import { cityList } from "../../constants/cities";
 
 const AddCar = () => {
   const {axios, currency} = useAppContext();
@@ -216,10 +217,11 @@ const AddCar = () => {
             className="px-3 py-2 mt-1 border border-borderColour rounded-md outline-none"
           >
             <option value="">Select a location</option>
-            <option value="New York">New York</option>
-            <option value="Los Angeles">Los Angeles</option>
-            <option value="Houston">Houston</option>
-            <option value="Chicago">Chicago</option>
+            {cityList.map((city) => (
+              <option key={city} value={city}>
+                {city}
+              </option>
+            ))}
           </select>
         </div>
 
